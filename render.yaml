@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: neonmarket
+    runtime: static
+    buildCommand: test -f public/index.html
+    staticPublishPath: ./public
