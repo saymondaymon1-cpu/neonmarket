@@ -2,12 +2,12 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeonMarket • Каталог</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#14203c;background:#f6f8fd;font:16px Arial,sans-serif}main,header>div{max-width:1150px;margin:auto;padding:18px}header{background:white}header>div,.row,nav,footer{display:flex;align-items:center;gap:10px;justify-content:space-between}strong{font-size:24px;letter-spacing:-1px}strong span{color:#215aff}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:13px;background:white}button,select{cursor:pointer}button:hover{filter:brightness(.93)}input{flex:1;background:#f1f4fa;min-width:0}button.primary,.active{background:#215aff;color:white}aside{position:relative;overflow:hidden;background:linear-gradient(115deg,#10278c,#285aff 65%,#74baff);padding:30px;border-radius:24px;color:white}aside svg{position:absolute;right:4%;top:-22%;height:150%;transform:rotate(14deg)}h1{margin:12px 0;font-size:clamp(24px,4vw,44px);letter-spacing:-1px}small{font-size:13px}aside small{font-weight:bold;letter-spacing:2px;color:#a9f9ff}nav{flex-wrap:wrap;justify-content:start;margin:20px 0;gap:7px}nav button,select{font-size:14px}section{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}article{display:flex;flex-direction:column;background:white;padding:12px;border-radius:20px}article svg{width:100%;display:block}figure{margin:0 0 14px;border-radius:14px}article small,p{color:#526380}h3{font-size:16px;margin:6px 0 18px;line-height:1.3}footer{margin-top:auto;font-size:20px}footer button{font-size:14px;padding:12px}dialog{width:min(440px,95vw);border:none;border-radius:22px;color:inherit}dialog::backdrop{background:#09183488}dialog .row{padding:10px 0;border-bottom:1px solid #edf0fa}dialog button{background:#edf2ff}dialog .row div{flex:1}button:disabled{cursor:default}#empty{text-align:center;padding:30px}
+*{box-sizing:border-box}body{margin:0;color:#14203c;background:#f6f8fd;font:16px Arial,sans-serif}main,header>div{max-width:1150px;margin:auto;padding:18px}header{background:white}header>div,.row,nav,footer{display:flex;align-items:center;gap:10px;justify-content:space-between}strong{font-size:24px;letter-spacing:-1px}strong span{color:#215aff}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:13px;background:white}button,select{cursor:pointer}button:hover{filter:brightness(.93)}input{flex:1;background:#f1f4fa;min-width:0}button.primary,.active{background:#215aff;color:white}aside{position:relative;overflow:hidden;background:linear-gradient(115deg,#10278c,#285aff 65%,#74baff);padding:30px;border-radius:24px;color:white}aside svg{position:absolute;right:4%;top:-22%;height:150%;transform:rotate(14deg)}h1{margin:12px 0;font-size:clamp(24px,4vw,44px);letter-spacing:-1px}small{font-size:13px}aside small{font-weight:bold;letter-spacing:2px;color:#a9f9ff}nav{flex-wrap:wrap;justify-content:start;margin:20px 0;gap:7px}nav button,select{font-size:14px}section{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}article{display:flex;flex-direction:column;background:white;padding:12px;border-radius:20px}article img{width:100%;aspect-ratio:9/7;object-fit:contain;display:block;background:white;border-radius:14px}article,dialog .row div{overflow-wrap:anywhere;min-width:0}article svg{width:100%;display:block}figure{margin:0 0 14px;border-radius:14px}article small,p{color:#526380}h3{font-size:16px;margin:6px 0 18px;line-height:1.3}footer{margin-top:auto;font-size:20px}footer button{font-size:14px;padding:12px}dialog{width:min(440px,95vw);border:none;border-radius:22px;color:inherit}dialog::backdrop{background:#09183488}dialog .row{padding:10px 0;border-bottom:1px solid #edf0fa}dialog button{background:#edf2ff}dialog .row div{flex:1}button:disabled{cursor:default}#empty{text-align:center;padding:30px}
 @media(max-width:900px){section{grid-template-columns:repeat(3,1fr)}footer{flex-wrap:wrap}}
 @media(max-width:700px){header>div{flex-wrap:wrap}input{order:3;flex-basis:100%}section{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}main,header>div{padding:12px}article{padding:9px}footer button{width:100%}aside{padding:18px}aside svg{height:90%;top:0;right:-4%}aside div{width:65%;font-size:13px}nav{margin:14px 0 4px;gap:5px}nav button,select{padding:10px;font-size:13px}h2{font-size:19px}h3{font-size:14px}}
 </style>
 <header><div><strong><span>Neon</span>Market</strong><input type="search" placeholder="Найти товар" aria-label="Найти товар"><button class="primary" id="basket"></button></div></header>
-<main><aside><div><small>ДЕМОКАТАЛОГ</small><h1>NeonMarket</h1>Тестовые товары и цены. Оформление заказов отключено.</div></aside>
+<main><aside><div><small>ДЕМОКАТАЛОГ</small><h1>NeonMarket</h1>8 тестовых товаров. Цены для примера. Заказы отключены.</div></aside>
 <nav></nav><div class="row"><h2>Каталог <small id="count"></small></h2><select aria-label="Сортировка"><option value="0">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select></div>
 <section></section><div id="empty" hidden>Ничего не нашли. <button>Сбросить фильтры</button></div></main>
 <dialog><div class="row"><h2>Корзина</h2><button id="close">Закрыть</button></div><div id="lines"></div><h2 id="total"></h2><p>Тестовый режим. Заказ и оплата недоступны.</p></dialog>
@@ -23,25 +23,32 @@ const shapes=[
 '<path d="M70 17Q90 40 110 17L156 43 137 71 122 62V121H58V62L43 71 24 43Z"/><path d="M70 17Q90 49 110 17" fill="none" stroke="#fff" stroke-width="4"/>',
 '<path d="M70 57h28l12 53H79zM72 104h49v19H72zM118 34h42v9h-42z" fill="#223052"/><rect x="30" y="18" width="91" height="45" rx="12"/><path d="M113 23h20v31h-20zM44 28h30v6H44zm0 12h30v6H44z" fill="#293659"/>',
 '<rect x="55" y="9" width="70" height="122" rx="13" stroke="#233156" stroke-width="3"/><rect x="77" y="14" width="26" height="6" rx="3" fill="#233156"/><circle cx="90" cy="73" r="28" stroke="white" stroke-opacity=".5" stroke-width="7" fill="none"/>']
-const products=[
+let products=[
 ['Беспроводные наушники Air Beat',5,1590,'7356ff',0],['Смарт-часы Pulse',0,990,'ff764d',1],['Автодержатель для телефона',1,390,'3975eb',2],['Лампа настольная Dome',2,850,'ff9842',3],['Футболка свободного кроя',3,650,'23b995',4],['Аккумуляторная дрель 12 В',4,2200,'ffaf16',5],['Смартфон Nova 128 ГБ',6,12990,'6268fd',6],['Наушники Studio Max',5,2900,'1badbf',0]
 ].map(([name,g,cost,color,shape],id)=>({id,name,group:groups[g],price:Math.round(cost*(100+rates[groups[g]])/100),color,shape}))
 function art(p,key){return `<svg aria-hidden="true" viewBox="0 0 180 140"><defs><linearGradient id="g${key}" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".35" stop-color="#${p.color}"/><stop offset="1" stop-color="#192551"/></linearGradient></defs><ellipse cx="90" cy="127" rx="45" ry="5" fill="#15224618"/><g fill="url(#g${key})" transform="rotate(-10 90 70)">${shapes[p.shape]}</g></svg>`}
 $('aside').insertAdjacentHTML('beforeend',art(products[0],'hero'))
-const money=n=>n.toLocaleString('ru-RU')+' ₽', key='neonmarket-demo-v1'
+let money=n=>n.toLocaleString('ru-RU')+' ₽', key='neonmarket-demo-v1'
 let group='Все',cart={}
 try{const saved=JSON.parse(localStorage.getItem(key));for(const {id} of products)if(Number.isInteger(saved?.[id])&&saved[id]>0&&saved[id]<=99)cart[id]=saved[id]}catch{}
+function escapeText(value){
+ return value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+}
+function picture(p){
+ if(!p.image)return art(p,p.id)
+ return `<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${escapeText(p.image)}">`
+}
 function render(){
 $('nav').innerHTML=['Все',...groups].map(g=>`<button class="${g===group?'active':''}" aria-pressed="${g===group}">${g}</button>`).join('')
 const q=$('input').value.toLowerCase().trim()
 const list=products.filter(p=>(group==='Все'||p.group===group)&&(p.name+' '+p.group).toLowerCase().includes(q)).sort((a,b)=>(a.price-b.price)*$('select').value)
 $('#empty').hidden=!!list.length
 $('#count').textContent=list.length
-$('section').innerHTML=list.map(p=>`<article><figure style="background:#${p.color}19">${art(p,p.id)}</figure><small>${p.group}</small><h3>${p.name}</h3><footer><b>${money(p.price)}</b><button class="primary" data-id="${p.id}">${cart[p.id]?'В корзине · '+cart[p.id]:'В корзину'}</button></footer></article>`).join('')
+$('section').innerHTML=list.map(p=>`<article><figure style="background:#${p.color}19">${picture(p)}</figure><small>${p.group}</small><h3>${escapeText(p.name)}</h3><footer><b>${money(p.price)}</b><button class="primary" data-id="${p.id}">${cart[p.id]?'В корзине · '+cart[p.id]:'В корзину'}</button></footer></article>`).join('')
 let total=0,n=0
 $('#lines').innerHTML=products.filter(p=>cart[p.id]).map(p=>{
 const qty=cart[p.id];total+=qty*p.price;n+=qty
-return `<div class="row"><div>${p.name}<br><b>${money(qty*p.price)}</b></div><button aria-label="Уменьшить" data-id="${p.id}" data-step="-1">−</button>${qty}<button aria-label="Увеличить" data-id="${p.id}" data-step="1" ${qty===99?'disabled':''}>+</button></div>`}).join('')||'<p>Корзина пока пуста</p>'
+return `<div class="row"><div>${escapeText(p.name)}<br><b>${money(qty*p.price)}</b></div><button aria-label="Уменьшить" data-id="${p.id}" data-step="-1">−</button>${qty}<button aria-label="Увеличить" data-id="${p.id}" data-step="1" ${qty===99?'disabled':''}>+</button></div>`}).join('')||'<p>Корзина пока пуста</p>'
 $('#basket').textContent='Корзина · '+n
 $('#total').textContent='Итого '+money(total)
 }
@@ -59,4 +66,25 @@ try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
 render()
 })
 render()
+async function loadCatalog(){
+ const response=await fetch('https://raw.githubusercontent.com/saymondaymon1-cpu/neonmarket/main/public/catalog.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)})
+ if(!response.ok)return
+ const {updatedAt,products:items}=await response.json()
+ const date=new Date(updatedAt)
+ if(!Number.isFinite(date.getTime())||!Array.isArray(items)||items.length>140||!groups.every(g=>items.some(p=>p.group===g)))return
+ if(!items.every(p=>typeof p.id==='string'&&/^\d{5,20}$/.test(p.id)&&groups.includes(p.group)&&typeof p.name==='string'&&p.name.trim()&&Number.isSafeInteger(p.price)&&p.price>0&&/^https:\/\/[a-z0-9.-]+\.alicdn\.com\//i.test(p.image)))return
+ if(new Set(items.map(p=>p.id)).size!==items.length)return
+ if($('dialog').open||Object.values(cart).some(Boolean))return
+ products=items.map(p=>({...p,color:'ffffff'}))
+ key='neonmarket-ali-v1'
+ cart={}
+ try{
+  const saved=JSON.parse(localStorage.getItem(key))
+  for(const {id} of products)if(Number.isInteger(saved?.[id])&&saved[id]>0&&saved[id]<=99)cart[id]=saved[id]
+ }catch{}
+ $('aside small').textContent='КАТАЛОГ · ALIEXPRESS'
+ $('aside div').lastChild.textContent='Цены с наценкой на '+date.toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК. '+(Date.now()-date>86400000?'Цены могли измениться. ':'')+'Заказы отключены.'
+ render()
+}
+loadCatalog().catch(()=>{})
 </script></html>
